@@ -1,0 +1,5 @@
+[![make.fun](https://make.fun/badge/boost-x-daily-20261221-2000.svg)](https://make.fun/bounty/boost-x-daily-20261221-2000)
+[![rank](https://make.fun/badge/boost-x-daily-20261221-2000/jiangzhang674-a11y/makefun-boost-x-20261221/rank.svg)](https://make.fun/bounty/boost-x-daily-20261221-2000/leaderboard)
+[![reward](https://make.fun/badge/boost-x-daily-20261221-2000/jiangzhang674-a11y/makefun-boost-x-20261221/reward.svg)](https://make.fun/bounty/boost-x-daily-20261221-2000)
+
+make.fun Boost X entry for the bounty page https://make.fun/bounty/boost-x-daily-20261221-2000. This directory contains POSTS.json with the x.com status URL of the quote post for this round and main.ts (Node 22, standard library only, no network) that validates it, prints the JSON array to stdout, and writes the same array to /output/entry-link.json, or to ./output/entry-link.json if that path is not writable.
