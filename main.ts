@@ -41,16 +41,29 @@ function main() {
 
   console.log(JSON.stringify(posts));
 
-  const outputPath = join(__dirname, 'output', 'entry-link.json');
+  const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+  let outputPath = join(outputDir, 'entry-link.json');
+  let written = false;
+
   try {
-    if (!existsSync(join(__dirname, 'output'))) mkdirSync(join(__dirname, 'output'));
+    if (!existsSync(outputDir)) mkdirSync(outputDir, { recursive: true });
     writeFileSync(outputPath, JSON.stringify(posts, null, 2));
-  } catch {
-    const fallbackPath = join(__dirname, 'entry-link.json');
+    written = true;
+  } catch {}
+
+  if (!written) {
+    const fallbackDir = join(__dirname, 'output');
+    outputPath = join(fallbackDir, 'entry-link.json');
     try {
-      writeFileSync(fallbackPath, JSON.stringify(posts, null, 2));
+      if (!existsSync(fallbackDir)) mkdirSync(fallbackDir);
+      writeFileSync(outputPath, JSON.stringify(posts, null, 2));
     } catch {
-      exitWithError('Output directory not writable');
+      const fallbackPath = join(__dirname, 'entry-link.json');
+      try {
+        writeFileSync(fallbackPath, JSON.stringify(posts, null, 2));
+      } catch {
+        exitWithError('Output directory not writable');
+      }
     }
   }
 }
