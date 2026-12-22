@@ -60,11 +60,18 @@ function loadAndValidatePosts(): string[] {
   const rawPosts = (parsed as PostsFile).posts;
   // Normalize: trim whitespace, drop empty strings, dedupe while preserving order.
   const posts: string[] = [];
+  const seen = new Set<string>();
   for (const entry of rawPosts) {
     const value = typeof entry === "string" ? entry.trim() : entry;
-    if (typeof value === "string" && value.length > 0 && !posts.includes(value)) {
-      posts.push(value);
+    if (typeof value !== "string" || value.length === 0) continue;
+    if (seen.has(value)) {
+      throw new Error(`duplicate post URL found: ${value}`);
     }
+    if (/\s/.test(value)) {
+      throw new Error(`post URL cannot contain whitespace: ${value}`);
+    }
+    seen.add(value);
+    posts.push(value);
   }
   if (posts.length < 1 || posts.length > 4) {
     throw new Error("posts must contain between 1 and 4 entries");
